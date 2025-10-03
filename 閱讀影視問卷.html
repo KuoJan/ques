@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>閱讀、觀看與聆聽習慣調查</title>
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 使用 Inter 字體 */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', 'Microsoft JhengHei', sans-serif;
+            background-color: #f0f4f9; /* 輕微的背景色 */
+        }
+        /* 讓輸入框和按鈕具有 Google Forms 的風格 */
+        .form-card {
+            box-shadow: 0 1px 3px 0 rgba(60, 64, 67, 0.3), 0 4px 8px 3px rgba(60, 64, 67, 0.15);
+        }
+        .form-input, .form-textarea {
+            border-bottom: 2px solid #dadce0; /* 底部細線 */
+            transition: border-color 0.3s ease;
+        }
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-bottom: 2px solid #4285F4; /* 藍色焦點線 */
+        }
+        .required-star {
+            color: #d93025; /* 紅色星號 */
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <div class="max-w-3xl mx-auto">
+        <!-- 表單頭部區塊 -->
+        <div class="bg-white p-6 sm:p-8 rounded-t-xl border-t-8 border-indigo-700 mb-3 form-card">
+            <h1 class="text-3xl font-normal text-gray-800 mb-2">閱讀、觀看與聆聽習慣調查</h1>
+            <p class="text-gray-500 text-base">本問卷旨在了解現代人在獲取資訊和娛樂時，對不同媒介形式（文字、影像、聲音）的偏好和習慣。</p>
+            <p class="text-sm text-gray-500 mt-4"><span class="required-star">*</span> 必填</p>
+        </div>
+
+        <!-- 整個表單容器 -->
+        <form id="surveyForm" onsubmit="handleFormSubmit(event)">
+
+            <!-- 第一部分：基本資料 -->
+            <div class="bg-white p-6 sm:p-8 rounded-xl mb-4 form-card">
+                <h2 class="text-xl font-semibold text-gray-700 mb-6 border-b pb-2">第一部分：基本資料</h2>
+
+                <!-- Q1: 性別 -->
+                <div class="mb-6">
+                    <p class="mb-3 text-base font-medium text-gray-800">1. 您的性別 <span class="required-star">*</span></p>
+                    <div class="space-y-2">
+                        <label class="flex items-center text-gray-700"><input type="radio" name="gender" value="男" class="mr-3 text-indigo-600 focus:ring-indigo-500" required> 男</label>
+                        <label class="flex items-center text-gray-700"><input type="radio" name="gender" value="女" class="mr-3 text-indigo-600 focus:ring-indigo-500"> 女</label>
+                        <label class="flex items-center text-gray-700"><input type="radio" name="gender" value="其他/不方便透露" class="mr-3 text-indigo-600 focus:ring-indigo-500"> 其他/不方便透露</label>
+                    </div>
+                </div>
+
+                <!-- Q2: 年齡層 -->
+                <div class="mb-6">
+                    <p class="mb-3 text-base font-medium text-gray-800">2. 您的年齡層 <span class="required-star">*</span></p>
+                    <div class="space-y-2">
+                        <label class="flex items-center text-gray-700"><input type="radio" name="age" value="18 歲以下" class="mr-3 text-indigo-600 focus:ring-indigo-500" required> 18 歲以下</label>
+                        <label class="flex items-center text-gray-700"><input type="radio" name="age" value="18 - 24 歲" class="mr-3 text-indigo-600 focus:ring-indigo-500"> 18 - 24 歲</label>
+                        <label class="flex items-center text-gray-700"><input type="radio" name="age" value="25 - 34 歲" class="mr-3 text-indigo-600 focus:ring-indigo-500"> 25 - 34 歲</label>
+                        <label class="flex items-center text-gray-700"><input type="radio" name="age" value="35 - 44 歲" class="mr-3 text-indigo-600 focus:ring-indigo-500"> 35 - 44 歲</label>
+                        <label class="flex items-center text-gray-700"><input type="radio" name="age" value="45 - 54 歲" class="mr-3 text-indigo-600 focus:ring-indigo-500"> 45 - 54 歲</label>
+                        <label class="flex items-center text-gray-700"><input type="radio" name="age" value="55 歲以上" class="mr-3 text-indigo-600 focus:ring-indigo-500"> 55 歲以上</label>
+                    </div>
+                </div>
+
+                <!-- Q3: 職業 -->
+                <div class="mb-0">
+                    <p class="mb-3 text-base font-medium text-gray-800">3. 您的職業 <span class="required-star">*</span></p>
+                    <div class="space-y-2">
+                        <label class="flex items-center text-gray-700"><input type="radio" name="occupation" value="學生" class="mr-3 text-indigo-600 focus:ring-indigo-500" required> 學生</label>
+                        <label class="flex items-center text-gray-700"><input type="radio" name="occupation" value="上班族" class="mr-3 text-indigo-600 focus:ring-indigo-500"> 上班族</label>
+                        <label class="flex items-center text-gray-700"><input type="radio" name="occupation" value="自由業者" class="mr-3 text-indigo-600 focus:ring-indigo-500"> 自由業者</label>
+                        <label class="flex items-center text-gray-700"><input type="radio" name="occupation" value="家庭主婦/夫" class="mr-3 text-indigo-600 focus:ring-indigo-500"> 家庭主婦/夫</label>
+                        <label class="flex items-center text-gray-700"><input type="radio" name="occupation" value="退休" class="mr-3 text-indigo-600 focus:ring-indigo-500"> 退休</label>
+                        <label class="flex items-center text-gray-700"><input type="radio" name="occupation" value="其他" class="mr-3 text-indigo-600 focus:ring-indigo-500"> 其他</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第二部分：資訊獲取習慣 -->
+            <div class="bg-white p-6 sm:p-8 rounded-xl mb-4 form-card">
+                <h2 class="text-xl font-semibold text-gray-700 mb-6 border-b pb-2">第二部分：資訊獲取習慣</h2>
+
+                <!-- Q4: 獲取新聞管道 (多選) -->
+                <div class="mb-6">
+                    <p class="mb-3 text-base font-medium text-gray-800">4. 您通常從哪些管道獲取新聞或時事資訊？（可複選） <span class="required-star">*</span></p>
+                    <div class="space-y-2">
+                        <label class="flex items-center text-gray-700"><input type="checkbox" name="news_source" value="新聞網站/App" class="mr-3 rounded text-indigo-600 focus:ring-indigo-500" required> 新聞網站/App</label>
+                        <label class="flex items-center text-gray-700"><input type="checkbox" name="news_source" value="社群媒體" class="mr-3 rounded text-indigo-600 focus:ring-indigo-500"> 社群媒體</label>
+                        <label class="flex items-center text-gray-700"><input type="checkbox" name="news_source" value="YouTube 頻道" class="mr-3 rounded text-indigo-600 focus:ring-indigo-500"> YouTube 頻道</label>
+                        <label class="flex items-center text-gray-700"><input type="checkbox" name="news_source" value="Podcast / 廣播" class="mr-3 rounded text-indigo-600 focus:ring-indigo-500"> Podcast / 廣播</label>
+                        <label class="flex items-center text-gray-700"><input type="checkbox" name="news_source" value="傳統報紙/雜誌" class="mr-3 rounded text-indigo-600 focus:ring-indigo-500"> 傳統報紙/雜誌</label>
+                        <label class="flex items-center text-gray-700"><input type="checkbox" name="news_source" value="親友口述" class="mr-3 rounded text-indigo-600 focus:ring-indigo-500"> 親友口述</label>
+                        <label class="flex items-center text-gray-700"><input type="checkbox" name="news_source" value="其他" class="mr-3 rounded text-indigo-600 focus:ring-indigo-500"> 其他</label>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-2">請至少選擇一項</p>
+                </div>
+
+                <!-- Q5: 偏好學習方式 -->
+                <div class="mb-6">
+                    <p class="mb-3 text-base font-medium text-gray-800">5. 在了解某個新知或新技能時，您通常偏好哪種方式？ <span class="required-star">*</span></p>
+                    <div class="space-y-2">
+                        <label class="flex items-center text-gray-700"><input type="radio" name="learning_method" value="閱讀文字" class="mr-3 text-indigo-600 focus:ring-indigo-500" required> 閱讀文字（如：文章、書籍、電子書）</label>
+                        <label class="flex items-center text-gray-700"><input type="radio" name="learning_method" value="觀看影片" class="mr-3 text-indigo-600 focus:ring-indigo-500"> 觀看影片（如：YouTube 教學影片、線上課程）</label>
+                        <label class="flex items-center text-gray-700"><input type="radio" name="learning_method" value="聆聽聲音" class="mr-3 text-indigo-600 focus:ring-indigo-500"> 聆聽聲音（如：Podcast 節目、有聲書）</label>
+                    </div>
+                </div>
+
+                <!-- Q6: 每日花費時間 -->
+                <div class="mb-0">
+                    <p class="mb-3 text-base font-medium text-gray-800">6. 您每天花在以下不同媒介的時間大約是多少？（請填寫小時/分鐘）</p>
+                    
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="col-span-3 sm:col-span-1">
+                            <label for="time_read_h" class="block text-sm font-medium text-gray-700">閱讀（時）</label>
+                            <input type="number" id="time_read_h" name="time_read_h" min="0" max="24" placeholder="小時" class="form-input mt-1 block w-full border-0 py-2 transition duration-150 ease-in-out">
+                        </div>
+                        <div class="col-span-3 sm:col-span-1">
+                            <label for="time_read_m" class="block text-sm font-medium text-gray-700">閱讀（分）</label>
+                            <input type="number" id="time_read_m" name="time_read_m" min="0" max="59" placeholder="分鐘" class="form-input mt-1 block w-full border-0 py-2 transition duration-150 ease-in-out">
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-3 gap-4 mt-4">
+                        <div class="col-span-3 sm:col-span-1">
+                            <label for="time_watch_h" class="block text-sm font-medium text-gray-700">觀看（時）</label>
+                            <input type="number" id="time_watch_h" name="time_watch_h" min="0" max="24" placeholder="小時" class="form-input mt-1 block w-full border-0 py-2 transition duration-150 ease-in-out">
+                        </div>
+                        <div class="col-span-3 sm:col-span-1">
+                            <label for="time_watch_m" class="block text-sm font-medium text-gray-700">觀看（分）</label>
+                            <input type="number" id="time_watch_m" name="time_watch_m" min="0" max="59" placeholder="分鐘" class="form-input mt-1 block w-full border-0 py-2 transition duration-150 ease-in-out">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 mt-4">
+                        <div class="col-span-3 sm:col-span-1">
+                            <label for="time_listen_h" class="block text-sm font-medium text-gray-700">聆聽（時）</label>
+                            <input type="number" id="time_listen_h" name="time_listen_h" min="0" max="24" placeholder="小時" class="form-input mt-1 block w-full border-0 py-2 transition duration-150 ease-in-out">
+                        </div>
+                        <div class="col-span-3 sm:col-span-1">
+                            <label for="time_listen_m" class="block text-sm font-medium text-gray-700">聆聽（分）</label>
+                            <input type="number" id="time_listen_m" name="time_listen_m" min="0" max="59" placeholder="分鐘" class="form-input mt-1 block w-full border-0 py-2 transition duration-150 ease-in-out">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第三部分：不同媒介的偏好與情境 -->
+            <div class="bg-white p-6 sm:p-8 rounded-xl mb-4 form-card">
+                <h2 class="text-xl font-semibold text-gray-700 mb-6 border-b pb-2">第三部分：不同媒介的偏好與情境</h2>
+                
+                <!-- Q7: 情境選擇 -->
+                <div class="mb-6">
+                    <p class="mb-3 text-base font-medium text-gray-800">7. 您在以下不同情境中，最常選擇哪種媒介？ <span class="required-star">*</span></p>
+
+                    <div class="border p-4 rounded-lg mb-4 bg-gray-50">
+                        <p class="mb-2 font-medium text-gray-700">通勤時：</p>
+                        <div class="flex flex-wrap gap-4">
+                            <label class="flex items-center text-gray-700"><input type="radio" name="context_commute" value="閱讀" class="mr-2 text-indigo-600 focus:ring-indigo-500" required> 閱讀</label>
+                            <label class="flex items-center text-gray-700"><input type="radio" name="context_commute" value="觀看" class="mr-2 text-indigo-600 focus:ring-indigo-500"> 觀看</label>
+                            <label class="flex items-center text-gray-700"><input type="radio" name="context_commute" value="聆聽" class="mr-2 text-indigo-600 focus:ring-indigo-500"> 聆聽</label>
+                        </div>
+                    </div>
+                    
+                    <div class="border p-4 rounded-lg mb-4 bg-gray-50">
+                        <p class="mb-2 font-medium text-gray-700">睡前放鬆時：</p>
+                        <div class="flex flex-wrap gap-4">
+                            <label class="flex items-center text-gray-700"><input type="radio" name="context_sleep" value="閱讀" class="mr-2 text-indigo-600 focus:ring-indigo-500" required> 閱讀</label>
+                            <label class="flex items-center text-gray-700"><input type="radio" name="context_sleep" value="觀看" class="mr-2 text-indigo-600 focus:ring-indigo-500"> 觀看</label>
+                            <label class="flex items-center text-gray-700"><input type="radio" name="context_sleep" value="聆聽" class="mr-2 text-indigo-600 focus:ring-indigo-500"> 聆聽</label>
+                        </div>
+                    </div>
+
+                    <div class="border p-4 rounded-lg bg-gray-50">
+                        <p class="mb-2 font-medium text-gray-700">工作或家務時（單純背景音）：</p>
+                        <div class="flex flex-wrap gap-4">
+                            <label class="flex items-center text-gray-700"><input type="radio" name="context_work" value="閱讀" class="mr-2 text-indigo-600 focus:ring-indigo-500" required> 閱讀</label>
+                            <label class="flex items-center text-gray-700"><input type="radio" name="context_work" value="觀看" class="mr-2 text-indigo-600 focus:ring-indigo-500"> 觀看</label>
+                            <label class="flex items-center text-gray-700"><input type="radio" name="context_work" value="聆聽" class="mr-2 text-indigo-600 focus:ring-indigo-500"> 聆聽</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q8: 各媒介最大優點 (下拉選單或單選，這裡用單選組呈現) -->
+                <div class="mb-6">
+                    <p class="mb-3 text-base font-medium text-gray-800">8. 您認為以下三種媒介各自最大的優點是什麼？（請分別選擇最符合的一項） <span class="required-star">*</span></p>
+
+                    <div class="mb-4 p-4 rounded-lg bg-gray-50 border">
+                        <p class="mb-2 font-medium text-gray-700">文字（閱讀）：</p>
+                        <div class="space-y-2 text-sm">
+                            <label class="flex items-center text-gray-700"><input type="radio" name="advantage_text" value="資訊最精確、最完整" class="mr-3 text-indigo-600 focus:ring-indigo-500" required> 資訊最精確、最完整</label>
+                            <label class="flex items-center text-gray-700"><input type="radio" name="advantage_text" value="可快速瀏覽、篩選重點" class="mr-3 text-indigo-600 focus:ring-indigo-500"> 可快速瀏覽、篩選重點</label>
+                            <label class="flex items-center text-gray-700"><input type="radio" name="advantage_text" value="方便隨時暫停、做筆記" class="mr-3 text-indigo-600 focus:ring-indigo-500"> 方便隨時暫停、做筆記</label>
+                            <label class="flex items-center text-gray-700"><input type="radio" name="advantage_text" value="其他" class="mr-3 text-indigo-600 focus:ring-indigo-500"> 其他</label>
+                        </div>
+                    </div>
+
+                    <div class="mb-4 p-4 rounded-lg bg-gray-50 border">
+                        <p class="mb-2 font-medium text-gray-700">影像（觀看）：</p>
+                        <div class="space-y-2 text-sm">
+                            <label class="flex items-center text-gray-700"><input type="radio" name="advantage_video" value="最生動有趣，易於理解" class="mr-3 text-indigo-600 focus:ring-indigo-500" required> 最生動有趣，易於理解</label>
+                            <label class="flex items-center text-gray-700"><input type="radio" name="advantage_video" value="畫面視覺化，資訊量大" class="mr-3 text-indigo-600 focus:ring-indigo-500"> 畫面視覺化，資訊量大</label>
+                            <label class="flex items-center text-gray-700"><input type="radio" name="advantage_video" value="聲光效果佳，娛樂性高" class="mr-3 text-indigo-600 focus:ring-indigo-500"> 聲光效果佳，娛樂性高</label>
+                            <label class="flex items-center text-gray-700"><input type="radio" name="advantage_video" value="其他" class="mr-3 text-indigo-600 focus:ring-indigo-500"> 其他</label>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-lg bg-gray-50 border">
+                        <p class="mb-2 font-medium text-gray-700">聲音（聆聽）：</p>
+                        <div class="space-y-2 text-sm">
+                            <label class="flex items-center text-gray-700"><input type="radio" name="advantage_audio" value="可多工處理，不佔用雙手和眼睛" class="mr-3 text-indigo-600 focus:ring-indigo-500" required> 可多工處理，不佔用雙手和眼睛</label>
+                            <label class="flex items-center text-gray-700"><input type="radio" name="advantage_audio" value="最適合利用零碎時間" class="mr-3 text-indigo-600 focus:ring-indigo-500"> 最適合利用零碎時間</label>
+                            <label class="flex items-center text-gray-700"><input type="radio" name="advantage_audio" value="內容深入，主持人像朋友般對談" class="mr-3 text-indigo-600 focus:ring-indigo-500"> 內容深入，主持人像朋友般對談</label>
+                            <label class="flex items-center text-gray-700"><input type="radio" name="advantage_audio" value="其他" class="mr-3 text-indigo-600 focus:ring-indigo-500"> 其他</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q9: 主題偏好 -->
+                <div class="mb-0">
+                    <p class="mb-3 text-base font-medium text-gray-800">9. 在以下這些主題中，您偏好哪種形式的內容？ <span class="required-star">*</span></p>
+
+                    <div class="border p-4 rounded-lg mb-4 bg-gray-50">
+                        <p class="mb-2 font-medium text-gray-700">新聞報導：</p>
+                        <div class="flex flex-wrap gap-4">
+                            <label class="flex items-center text-gray-700"><input type="radio" name="topic_news" value="文字" class="mr-2 text-indigo-600 focus:ring-indigo-500" required> 文字</label>
+                            <label class="flex items-center text-gray-700"><input type="radio" name="topic_news" value="影片" class="mr-2 text-indigo-600 focus:ring-indigo-500"> 影片</label>
+                            <label class="flex items-center text-gray-700"><input type="radio" name="topic_news" value="聲音" class="mr-2 text-indigo-600 focus:ring-indigo-500"> 聲音</label>
+                        </div>
+                    </div>
+                    
+                    <div class="border p-4 rounded-lg mb-4 bg-gray-50">
+                        <p class="mb-2 font-medium text-gray-700">個人成長/知識學習：</p>
+                        <div class="flex flex-wrap gap-4">
+                            <label class="flex items-center text-gray-700"><input type="radio" name="topic_learning" value="文字" class="mr-2 text-indigo-600 focus:ring-indigo-500" required> 文字</label>
+                            <label class="flex items-center text-gray-700"><input type="radio" name="topic_learning" value="影片" class="mr-2 text-indigo-600 focus:ring-indigo-500"> 影片</label>
+                            <label class="flex items-center text-gray-700"><input type="radio" name="topic_learning" value="聲音" class="mr-2 text-indigo-600 focus:ring-indigo-500"> 聲音</label>
+                        </div>
+                    </div>
+
+                    <div class="border p-4 rounded-lg mb-4 bg-gray-50">
+                        <p class="mb-2 font-medium text-gray-700">休閒娛樂：</p>
+                        <div class="flex flex-wrap gap-4">
+                            <label class="flex items-center text-gray-700"><input type="radio" name="topic_leisure" value="文字" class="mr-2 text-indigo-600 focus:ring-indigo-500" required> 文字</label>
+                            <label class="flex items-center text-gray-700"><input type="radio" name="topic_leisure" value="影片" class="mr-2 text-indigo-600 focus:ring-indigo-500"> 影片</label>
+                            <label class="flex items-center text-gray-700"><input type="radio" name="topic_leisure" value="聲音" class="mr-2 text-indigo-600 focus:ring-indigo-500"> 聲音</label>
+                        </div>
+                    </div>
+
+                    <div class="border p-4 rounded-lg bg-gray-50">
+                        <p class="mb-2 font-medium text-gray-700">故事/小說：</p>
+                        <div class="flex flex-wrap gap-4">
+                            <label class="flex items-center text-gray-700"><input type="radio" name="topic_story" value="文字" class="mr-2 text-indigo-600 focus:ring-indigo-500" required> 文字</label>
+                            <label class="flex items-center text-gray-700"><input type="radio" name="topic_story" value="影片" class="mr-2 text-indigo-600 focus:ring-indigo-500"> 影片</label>
+                            <label class="flex items-center text-gray-700"><input type="radio" name="topic_story" value="聲音" class="mr-2 text-indigo-600 focus:ring-indigo-500"> 聲音</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第四部分：開放式問題 -->
+            <div class="bg-white p-6 sm:p-8 rounded-xl mb-6 form-card">
+                <h2 class="text-xl font-semibold text-gray-700 mb-6 border-b pb-2">第四部分：開放式問題</h2>
+
+                <!-- Q10: 偏好原因 -->
+                <div class="mb-6">
+                    <p class="mb-3 text-base font-medium text-gray-800">10. 您認為是什麼原因讓您偏好某種特定的媒介形式？（例如：習慣、生活模式、內容品質等）</p>
+                    <textarea name="reason_preference" rows="4" class="form-textarea mt-1 block w-full border-0 focus:border-indigo-500 resize-none"></textarea>
+                </div>
+
+                <!-- Q11: 形式抗拒原因 -->
+                <div class="mb-0">
+                    <p class="mb-3 text-base font-medium text-gray-800">11. 您是否曾經因為某種特定形式（例如：長篇文章、10 分鐘以上的影片）而感到抗拒或難以持續？原因是什麼？</p>
+                    <textarea name="reason_resistance" rows="4" class="form-textarea mt-1 block w-full border-0 focus:border-indigo-500 resize-none"></textarea>
+                </div>
+            </div>
+
+            <!-- 提交按鈕與訊息區 -->
+            <div class="flex justify-between items-center mb-10">
+                <button type="submit" id="submitButton"
+                    class="bg-indigo-700 hover:bg-indigo-800 text-white font-medium py-3 px-6 rounded-lg transition duration-200 ease-in-out shadow-md hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50">
+                    提交
+                </button>
+                <button type="reset"
+                    class="text-indigo-700 hover:text-indigo-900 font-medium py-3 px-4 transition duration-200 ease-in-out">
+                    清除表單
+                </button>
+            </div>
+
+            <!-- 成功/錯誤訊息框 (使用自定義模態框代替 alert) -->
+            <div id="messageBox" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden items-center justify-center p-4 z-50">
+                <div class="bg-white p-6 rounded-lg shadow-xl max-w-sm w-full">
+                    <h3 id="messageTitle" class="text-xl font-semibold text-gray-800 mb-4"></h3>
+                    <p id="messageContent" class="text-gray-600 mb-4 text-sm"></p>
+                    <button onclick="closeMessageBox()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        確認
+                    </button>
+                </div>
+            </div>
+        </form>
+        
+        <!-- 表單結束資訊 -->
+        <div class="text-center text-sm text-gray-500 mt-[-20px] pb-6">
+            <p class="mb-1 text-gray-700">感謝您撥冗回答！</p>
+            <p>製作人：劉國珍</p>
+        </div>
+
+    </div>
+
+    <script>
+        // 模態框操作函數
+        function openMessageBox(title, content) {
+            document.getElementById('messageTitle').innerText = title;
+            document.getElementById('messageContent').innerText = content;
+            document.getElementById('messageBox').classList.remove('hidden');
+            document.getElementById('messageBox').classList.add('flex');
+        }
+
+        function closeMessageBox() {
+            document.getElementById('messageBox').classList.add('hidden');
+            document.getElementById('messageBox').classList.remove('flex');
+        }
+
+        /**
+         * 處理表單提交事件
+         */
+        function handleFormSubmit(event) {
+            event.preventDefault(); // 阻止表單預設提交行為
+            const form = event.target;
+            const formData = new FormData(form);
+            const data = {};
+
+            // 處理所有輸入欄位
+            for (let [key, value] of formData.entries()) {
+                if (data[key]) {
+                    // 處理複選框 (如 Q4)
+                    if (Array.isArray(data[key])) {
+                        data[key].push(value);
+                    } else {
+                        data[key] = [data[key], value];
+                    }
+                } else {
+                    data[key] = value;
+                }
+            }
+            
+            // 處理 Q4: 如果沒有選擇任何新聞來源，因為 required 屬性，這裡理論上不會執行
+            const newsCheckboxes = form.querySelectorAll('input[name="news_source"]');
+            const checkedCount = Array.from(newsCheckboxes).filter(cb => cb.checked).length;
+            if (checkedCount === 0) {
+                openMessageBox("錯誤", "請至少選擇一項新聞或時事資訊的獲取管道（Q4）。");
+                return;
+            }
+
+            // 整理每日花費時間
+            data['time_read'] = `${data['time_read_h'] || 0} 小時 ${data['time_read_m'] || 0} 分鐘`;
+            delete data['time_read_h'];
+            delete data['time_read_m'];
+
+            data['time_watch'] = `${data['time_watch_h'] || 0} 小時 ${data['time_watch_m'] || 0} 分鐘`;
+            delete data['time_watch_h'];
+            delete data['time_watch_m'];
+
+            data['time_listen'] = `${data['time_listen_h'] || 0} 小時 ${data['time_listen_m'] || 0} 分鐘`;
+            delete data['time_listen_h'];
+            delete data['time_listen_m'];
+
+            // 打印收集到的數據 (模擬提交)
+            console.log("--- 問卷提交數據 ---");
+            console.log(JSON.stringify(data, null, 2));
+            console.log("--------------------");
+
+            // 顯示成功訊息
+            openMessageBox("提交成功！", "感謝您的填寫！您的數據已模擬提交。您可以在瀏覽器的 Console 中查看收集到的 JSON 數據。");
+
+            // 清除表單
+            form.reset();
+        }
+
+        // 初始化檢查：確保至少選中一個新聞來源（Q4）
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('surveyForm');
+            form.addEventListener('submit', (e) => {
+                const newsCheckboxes = form.querySelectorAll('input[name="news_source"]');
+                const checkedCount = Array.from(newsCheckboxes).filter(cb => cb.checked).length;
+                if (checkedCount === 0) {
+                    // 阻止原生提交，因為自定義的 handleFormSubmit 會處理錯誤訊息
+                    e.preventDefault();
+                    // 由於 handleFormSubmit 已經有檢查，這裡可以省略第二次檢查或確保其邏輯一致
+                }
+            });
+        });
+    </script>
+</body>
+</html>
